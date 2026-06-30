@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A place for 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&family=Great+Vibes&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Floating Hearts Canvas -->
+  <canvas id="hearts-canvas"></canvas>
+
+  <!-- ══════════════════════════════════════
+     SECTION 1 — COUNTDOWN
+══════════════════════════════════════ -->
+  <section id="countdown-screen">
+    <p class="pov-label">A little corner of the internet dedicated to you💕</p>
+    <p class="ready-label">Get Ready for Something Special</p>
+
+    <div class="countdown-ring">
+      <svg viewBox="0 0 200 200" width="200" height="200">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#e8607a" />
+            <stop offset="100%" stop-color="#d8b4fe" />
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="90" fill="none" stroke-width="6" />
+        <circle class="ring-fill" cx="100" cy="100" r="90" fill="none" stroke-width="6" stroke-linecap="round" />
+      </svg>
+      <div id="count-num">4</div>
+    </div>
+
+    <button class="lets-go-btn" onclick="document.getElementById('greeting').scrollIntoView({behavior:'smooth'})">
+      Let's Go 💕
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════════════
+     SECTION 2 — GREETING
+══════════════════════════════════════ -->
+  <section id="greeting">
+    <span class="date-chip reveal">Just for you</span>
+    <p class="hey-love reveal reveal-delay-1">Hey love, here is something special for you 💕</p>
+    <h1 class="main-title reveal reveal-delay-2">My Forever Sunshine</h1>
+    <div class="subtitle-line reveal reveal-delay-3"></div>
+    <button class="lets-go-btn reveal reveal-delay-4"
+      onclick="document.getElementById('music-section').scrollIntoView({behavior:'smooth'})">
+      Continue ↓
+    </button>
+  </section>
+
+  <!-- ══════════════════════════════════════
+     SECTION 3 — MUSIC PLAYER
+══════════════════════════════════════ -->
+  <section id="music-section">
+    <p class="section-label reveal">♪ Picked for you</p>
+
+    <div class="player-card reveal reveal-delay-1">
+      <div class="album-art"><img src="assets/sunshine.jpg" alt="" width="100%"></div>
+      <div class="song-info">
+        <p class="song-title">My sunshine 💝</p>
+        <p class="song-artist"></p>
+      </div>
+
+      <div class="progress-bar" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="time-row">
+        <span id="time-current">0:00</span>
+        <span id="time-total">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" id="btn-prev" title="Previous">&#9664;&#9664;</button>
+        <button class="play-btn" id="btn-play" title="Play">▶</button>
+        <button class="ctrl-btn" id="btn-next" title="Next">&#9654;&#9654;</button>
+      </div>
+
+      <!-- Swap src with your MP3 filename -->
+      <audio id="audio-player" src="assets/sunshine.mp3" preload="metadata" autoplay loop></audio>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+     SECTION 4 — MEMORIES GALLERY
+══════════════════════════════════════ -->
+  <section id="memories">
+    <h2 class="section-title reveal">Our Memories</h2>
+
+    <div class="gallery-grid">
+
+      <!-- Photo 1 — wide (replace div.photo-placeholder with <img src="photo1.jpg" alt="..."> ) -->
+      <div class="photo-item reveal">
+        <div class="photo-placeholder">📸<span class="caption-small"><img src="assets/firstp.JPG" alt=""></span></div>
+        <div class="photo-overlay"><span class="photo-caption">Enchanting ✨</span></div>
+        <span class="heart-burst">💗</span>
+      </div>
+
+      <!-- Photo 2 -->
+      <div class="photo-item reveal reveal-delay-1">
+        <div class="photo-placeholder"><img src="assets/bracelet.JPG" alt=""></div>
+        <div class="photo-overlay"><span class="photo-caption">Just us 💕</span></div>
+        <span class="heart-burst">💖</span>
+      </div>
+
+      <!-- Photo 3 -->
+      <div class="photo-item reveal reveal-delay-2">
+        <div class="photo-placeholder"><img src="assets/chief-m.JPG" alt=""></div>
+        <div class="photo-overlay"><span class="photo-caption">Chief Muneerah 💕</span></div>
+        <span class="heart-burst">💝</span>
+      </div>
+
+      <!-- Photo 4 -->
+      <div class="photo-item reveal reveal-delay-1">
+        <div class="photo-placeholder"><img src="assets/him.jpg" alt=""></div>
+        <div class="photo-overlay"><span class="photo-caption">Yours 😁</span></div>
+        <span class="heart-burst">💓</span>
+      </div>
+
+      <!-- Photo 5 -->
+      <div class="photo-item reveal reveal-delay-2">
+        <div class="photo-placeholder"><img src="assets/little.JPG" alt=""></div>
+        <div class="photo-overlay"><span class="photo-caption">Mine 😘</span></div>
+        <span class="heart-burst">💞</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════
+     SECTION 5 — SPECIAL MESSAGE
+══════════════════════════════════════ -->
+  <section id="message-section">
+    <div class="message-card reveal">
+      <h2 class="card-title">A Special Message for You</h2>
+      <div class="message-body">
+        <p>
+          Life is a journey through the unknown. Sometimes our eyes and even our minds can deceive us, but I believe our
+          hearts rarely do. My heart knew something was different about you from the moment we met, and since then, it
+          has belonged to you.
+
+          Aduke, Aderonke and Ife mi, you are my light in dark places, my peace in moments of uncertainty, and my safe
+          place. Being with you gives me a comfort and security that words can hardly describe.
+
+          I promise to cherish what we have, to respect you, to care for you, and to keep choosing us every single day.
+          More than anything, I want us to build a love story that we’ll always be proud of, a story filled with
+          patience, laughter, growth, understanding and countless beautiful memories.
+
+
+          You’re so beautiful, not just in how you look, but in who you are. Your personality is beautiful. The way you
+          talk is adorable. Your voice calms me. Your laugh is contagious. Your smile brightens my day. Every little
+          thing about you makes me fall for you a little more.
+
+          If someone asked me to choose between the moon and the stars, I’d choose neither because I’d rather spend my
+          time looking into your eyes. They shine brighter than both.
+
+          You are the best thing that has ever happened to me. And I'm certain not just hopeful that you're the one I
+          have been waiting for all along.
+
+
+
+          I love you with all my heart Aduke. Today, tomorrow, and every day after, you’re the one I want ❤️
+        </p>
+        <p class="message-sig">— Always yours</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+     SECTION 6 — THINGS I LIKE ABOUT YOU
+══════════════════════════════════════ -->
+  <section id="likes-section">
+    <p class="section-label reveal">written from the heart</p>
+    <h2 class="section-title reveal reveal-delay-1 ">Some of the Many Things I Love About You</h2>
+
+    <ul class="likes-list">
+      <li class="like-item reveal reveal-delay-1">
+        <div class="like-emoji-wrap">✨</div>
+        <div class="like-body">
+
+          <span class="like-text">Your eyes</span>
+        </div>
+      </li>
+      <li class="like-item reveal reveal-delay-2">
+        <div class="like-emoji-wrap">🌸</div>
+        <div class="like-body">
+
+          <span class="like-text">Your smile</span>
+        </div>
+      </li>
+      <li class="like-item reveal reveal-delay-3">
+        <div class="like-emoji-wrap">🤍</div>
+        <div class="like-body">
+
+          <span class="like-text">The way you care</span>
+        </div>
+      </li>
+      <li class="like-item reveal reveal-delay-1">
+        <div class="like-emoji-wrap">🤗</div>
+        <div class="like-body">
+
+          <span class="like-text">Your intelligence</span>
+        </div>
+      </li>
+      <li class="like-item reveal reveal-delay-2">
+        <div class="like-emoji-wrap">😁</div>
+        <div class="like-body">
+
+          <span class="like-text">How happy you make me</span>
+        </div>
+      </li>
+      <li class="like-item reveal reveal-delay-3">
+        <div class="like-emoji-wrap">💕</div>
+        <div class="like-body">
+
+          <span class="like-text">You 💖</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════
+     SECTION 7 — MINI QUIZ
+══════════════════════════════════════ -->
+  <section id="quiz-section">
+    <p class="section-label reveal">just between us</p>
+    <h2 class="section-title reveal reveal-delay-1">A Little Quiz 💕</h2>
+
+    <div class="quiz-container reveal reveal-delay-2">
+
+      <!-- Question 1 -->
+      <div class="quiz-card" id="q1">
+        <span class="quiz-q-label">Question 01</span>
+        <p class="quiz-question">How are you feeling right now? 🌸</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="answerQuiz(this, 'q1')">
+            <div class="quiz-btn-inner">
+              <span class="quiz-btn-letter">A</span>
+              <span class="quiz-btn-text">Happy 🥰</span>
+            </div>
+          </button>
+          <button class="quiz-btn" onclick="answerQuiz(this, 'q1')">
+            <div class="quiz-btn-inner">
+              <span class="quiz-btn-letter">B</span>
+              <span class="quiz-btn-text">Loved 💖</span>
+            </div>
+          </button>
+        </div>
+        <p class="quiz-result" id="q1-result"></p>
+      </div>
+
+      <!-- Divider -->
+      <div class="quiz-divider">💕</div>
+
+      <!-- Question 2 -->
+      <div class="quiz-card" id="q2">
+        <span class="quiz-q-label">Question 02</span>
+        <p class="quiz-question">Will you keep being the love of my life? 😁</p>
+        <div class="quiz-options">
+          <button class="quiz-btn" onclick="answerQuiz(this, 'q2')">
+            <div class="quiz-btn-inner">
+              <span class="quiz-btn-letter">A</span>
+              <span class="quiz-btn-text">Yes 😁</span>
+            </div>
+          </button>
+          <button class="quiz-btn" onclick="answerQuiz(this, 'q2')">
+            <div class="quiz-btn-inner">
+              <span class="quiz-btn-letter">B</span>
+              <span class="quiz-btn-text">Always 💖</span>
+            </div>
+          </button>
+        </div>
+        <p class="quiz-result" id="q2-result"></p>
+      </div>
+
+    </div>
+
+    <!-- Love burst overlay -->
+    <div id="love-burst" class="love-burst" aria-hidden="true"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>💕</span>
+    <p style="margin-top:8px;">Made with love, just for you.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
